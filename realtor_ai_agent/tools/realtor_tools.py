@@ -17,3 +17,11 @@ def getNearestPlaces(query : str, latitude : str, longitude : str):
 def getPlaceDetails(dataId : str, latitude : str, longitude: str):
     print(f"Calling getPlaceDetails for {dataId} at {latitude}, {longitude}")
     return rs.getPlaceDetails(dataId=dataId, latitude=latitude, longitude = longitude)
+
+def getTools():
+    tools = []
+    tools.append(searchProperties)
+    tools.append(getPropertyDetails)
+    tools.append(getNearestPlaces)
+    tools.append(getPlaceDetails)
+    return tools 
