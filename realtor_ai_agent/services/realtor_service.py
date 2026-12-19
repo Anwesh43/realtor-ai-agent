@@ -52,3 +52,41 @@ class RealtorService:
             return results 
         except Exception as e:
             return self._handleError(e)
+
+    def getNearestPlaces(self, query : str, latitude : str, longitude: str):
+        try:
+            qpParams = {
+                "q": query, 
+                "ll": f"@{latitude},{longitude}14z",
+                "engine": "google_maps",
+                "api_key": self.apiKey 
+            }
+            response = self.client.getCall(endpoint = "search", qpParams = qpParams)
+            results = []
+            if "local_results" in response:
+                localResults = response["local_results"]
+                keys = ["data_id", "rating", "reviews", "title", "gps_coordinates"]
+                for localResult in localResults:
+                    obj = {}
+                    for key in keys:
+                        if key in localResult:
+                            obj[key] = localResult[key]
+                    results.append(obj)
+            return results 
+        except Exception as e:
+            return self._handleError(e)
+
+    def getPlaceDetails(self, dataId : str, latitude : str, longitude: str):
+        try:
+            qpParams = {
+                "api_key": self.apiKey,
+                "type": "place",
+                "data": f"!4m5!3m4!1s{dataId}!8m2!3d{latitude}!4d{longitude}"
+            }
+            response = self.client.getCall("search", qpParams=qpParams)
+            results = {}
+            if "place_results" in response:
+                results = response["place_results"]
+            return results 
+        except Exception as e:
+            return self._handleError(e)
