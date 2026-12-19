@@ -51,7 +51,7 @@ class RealtorService:
                 results = response["property_results"]
             return results 
         except Exception as e:
-            return self._handleError(e)
+            return self._handleError(str(e))
 
     def getNearestPlaces(self, query : str, latitude : str, longitude: str):
         try:
@@ -74,7 +74,7 @@ class RealtorService:
                     results.append(obj)
             return results 
         except Exception as e:
-            return self._handleError(e)
+            return self._handleError(str(e))
 
     def getPlaceDetails(self, dataId : str, latitude : str, longitude: str):
         try:
@@ -90,4 +90,4 @@ class RealtorService:
                 results = response["place_results"]
             return results 
         except Exception as e:
-            return self._handleError(e)
+            return self._handleError(str(e))

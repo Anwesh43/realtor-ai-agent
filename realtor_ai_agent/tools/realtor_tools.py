@@ -32,4 +32,5 @@ def getTools():
     tools.append(getPropertyDetails)
     tools.append(getNearestPlaces)
     tools.append(getPlaceDetails)
+    tools.append(writeHTML)
     return tools 

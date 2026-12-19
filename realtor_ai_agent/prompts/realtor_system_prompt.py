@@ -6,4 +6,5 @@ use getNearestPlaces tool and getPlaceDetails to get areas of interest like cafe
 Use beatiful html to display results using writeHTML on click a property it should display areas of interest.
 Use propery images in img tag in response
 Using writeHTML tool at end is mandatory
+Use light theme.
 """
