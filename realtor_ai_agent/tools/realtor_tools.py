@@ -18,6 +18,14 @@ def getPlaceDetails(dataId : str, latitude : str, longitude: str):
     print(f"Calling getPlaceDetails for {dataId} at {latitude}, {longitude}")
     return rs.getPlaceDetails(dataId=dataId, latitude=latitude, longitude = longitude)
 
+def writeHTML(htmlStr : str, fileName : str):
+    print(f"Calling writeHTML tool for {fileName}")
+    with open(fileName, "w") as f:
+        f.write(htmlStr)
+    return {
+        "status": "success",
+        "message": f"Written html to {fileName}"
+    }
 def getTools():
     tools = []
     tools.append(searchProperties)
