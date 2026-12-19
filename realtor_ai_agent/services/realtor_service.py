@@ -12,7 +12,7 @@ class RealtorService:
     def _handleError(self, message : str):
         print("Error", message)
         return {
-            "status": "success",
+            "status": "Error",
             "message": message
         }
     def searchProperties(self, region : str):
@@ -57,7 +57,7 @@ class RealtorService:
         try:
             qpParams = {
                 "q": query, 
-                "ll": f"@{latitude},{longitude}14z",
+                "ll": f"@{latitude},{longitude},14z",
                 "engine": "google_maps",
                 "api_key": self.apiKey 
             }
@@ -81,7 +81,8 @@ class RealtorService:
             qpParams = {
                 "api_key": self.apiKey,
                 "type": "place",
-                "data": f"!4m5!3m4!1s{dataId}!8m2!3d{latitude}!4d{longitude}"
+                "data": f"!4m5!3m4!1s{dataId}!8m2!3d{latitude}!4d{longitude}",
+                "engine": "google_maps"
             }
             response = self.client.getCall("search", qpParams=qpParams)
             results = {}
